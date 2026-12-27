@@ -53,6 +53,7 @@ Necesitas Git y Docker.
 ```bash
 git clone https://github.com/AlexxScript/xraypatli.git
 cd xraypatli
+# Descarga el modelo de https://github.com/AlexxScript/xraypatli/releases/tag/v1.0 y guárdalo en backend/model/model.keras
 docker compose up --build
 ```
 
