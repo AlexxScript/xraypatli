@@ -13,7 +13,7 @@ Clasificación de 14 hallazgos en radiografías de tórax con deep learning y ex
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
 ![Demo de Patli](docs/Screencast-From-2026-12-27-13-14-11.gif)
-[▶️ Ver video](URL_DEL_VIDEO) · [🧠 Cómo se desarrolló el modelo](docs/MODELO.md)
+[🧠 Cómo se desarrolló el modelo](docs/MODELO.md)
 
 </div>
 
@@ -51,8 +51,8 @@ Al principio la API daba probabilidades distintas a las del notebook. La causa e
 Necesitas Git y Docker.
 
 ```bash
-git clone URL_DEL_REPOSITORIO
-cd NOMBRE_DEL_REPOSITORIO
+git clone https://github.com/AlexxScript/xraypatli.git
+cd xraypatli
 docker compose up --build
 ```
 
