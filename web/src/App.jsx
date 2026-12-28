@@ -22,6 +22,7 @@ export default function App() {
   const [map, setMap] = useState("");
   const [status, setStatus] = useState("");
   const latest = useRef(0); // descarta respuestas de peticiones anteriores
+  const [thresholds, setThresholds] = useState({});
 
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
   useEffect(() => () => { if (map) URL.revokeObjectURL(map); }, [map]);
@@ -49,8 +50,9 @@ export default function App() {
     setMap("");
     setStatus("Analizando…");
     try {
-      const { probabilidades } = await (await post("predict", f)).json();
+     const { probabilidades, umbrales } = await (await post("predict", f)).json();
       if (id !== latest.current) return;
+      setThresholds(umbrales);
       const ordered = Object.entries(probabilidades).sort((a, b) => b[1] - a[1]);
       setResults(ordered);
       await explain(f, ordered[0][0], id);
@@ -100,7 +102,7 @@ export default function App() {
             {results.map(([name, p]) => (
               <button key={name} className={name === selected ? "row active" : "row"}
                       onClick={() => explain(file, name)}>
-                <span>{name}</span><span>{(p * 100).toFixed(1)} %</span>
+                <span>{name}{p >= thresholds[name] ? " · sobre el umbral" : ""}</span><span>{(p * 100).toFixed(1)} %</span>
                 <i style={{ width: `${p * 100}%` }} />
               </button>
             ))}

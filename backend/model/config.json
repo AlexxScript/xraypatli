@@ -1,0 +1,43 @@
+{
+  "classes": [
+    "Atelectasis",
+    "Cardiomegaly",
+    "Consolidation",
+    "Edema",
+    "Effusion",
+    "Emphysema",
+    "Fibrosis",
+    "Hernia",
+    "Infiltration",
+    "Mass",
+    "Nodule",
+    "Pleural_Thickening",
+    "Pneumonia",
+    "Pneumothorax"
+  ],
+  "thresholds": [
+    0.3496774435043335,
+    0.3423926830291748,
+    0.3201597332954407,
+    0.4202149510383606,
+    0.43443551659584045,
+    0.3479786217212677,
+    0.28634992241859436,
+    0.2270047962665558,
+    0.3871595561504364,
+    0.3399815261363983,
+    0.3416770100593567,
+    0.35043394565582275,
+    0.2510797083377838,
+    0.35903701186180115
+  ],
+  "image_size": 224,
+  "preprocessing": "bilinear + densenet.preprocess_input",
+  "seed": 42,
+  "versions": {
+    "python": "3.13.18",
+    "tensorflow": "2.22.0",
+    "keras": "3.15.1",
+    "sklearn": "1.6.1"
+  }
+}

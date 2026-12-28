@@ -29,7 +29,8 @@ def predict():
     data = read_image()
     if data is None:
         return jsonify(error="Envía una imagen válida en el campo 'file'"), 400
-    return jsonify(probabilidades=inference.predict(inference.preprocess(data)))
+    return jsonify(probabilidades=inference.predict(inference.preprocess(data)),
+               umbrales=config.THRESHOLDS)
 
 
 @app.post("/gradcam")
